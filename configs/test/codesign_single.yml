@@ -1,0 +1,18 @@
+mode: single_cdr
+
+sampling:
+  sample_structure: true
+  sample_sequence: true
+  cdrs:
+    - H_CDR3
+  num_samples: 10
+
+dataset:
+  test:
+    type: sabdab
+    summary_path: ./data/sabdab_summary_all.tsv
+    chothia_dir: ./data/all_structures/imgt
+    processed_dir: ./AbMEGD/data
+    split: test
+    idx_path: ./test_radb_data/test.idx
+    numbering_scheme: imgt
