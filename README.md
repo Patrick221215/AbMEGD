@@ -47,15 +47,15 @@ Download the checkpoint corresponding to the task and numbering scheme used in y
 
 ## Design and Optimize Antibodies
 
-The repository provides the following design and optimization modes. Each mode is configured through a YAML file in `configs/test`.
+AbMEGD provides five design and optimization modes. Each mode corresponds to a configuration file in the `configs/test` directory:
 
 | Config File | Description |
 | --- | --- |
 | `codesign_single.yml` | Jointly samples the **sequence** and **structure** of one CDR. |
 | `codesign_multicdrs.yml` | Jointly samples the **sequence** and **structure** of all CDRs simultaneously. |
 | `abopt_singlecdr.yml` | Optimizes the **sequence** and **structure** of one CDR. |
-
-Additional released checkpoints are provided for sequence design and structure prediction; see the pretrained-weight table above. Use the corresponding configuration supplied in `configs/test` for each task.
+| `fixbb.yml` | Samples only the **sequence** of one CDR (fixed-backbone sequence design). |
+| `strpred.yml` | Samples only the **structure** of one CDR (structure prediction). |
 
 ## Train
 
@@ -66,6 +66,33 @@ python train.py ./configs/train/<config-file-name>
 ```
 
 Replace `<config-file-name>` with the training configuration to be used.
+
+## Inference
+
+### Antibody-Antigen Complex
+
+AbMEGD provides `design_pdb.py` for antibody design and optimization on antibody-antigen complexes. It takes a PDB structure as input and generates the designed antibody regions according to the specified configuration.
+
+The basic usage is:
+
+```bash
+python design_pdb.py \
+    <path-to-pdb> \
+    --heavy <heavy-chain-id> \
+    --light <light-chain-id> \
+    --config <path-to-config-file>
+```
+
+The `--heavy` and `--light` options are optional. If omitted, the script automatically identifies the antibody heavy and light chains using AbNumber and ANARCI.
+
+The following example applies single-CDR co-design separately to the six CDRs of the `7DK2_AB_C` antibody-antigen complex:
+
+```bash
+python design_pdb.py ./data/examples/7DK2_AB_C.pdb \
+    --config ./configs/test/codesign_single.yml
+```
+
+To use other design modes, specify the corresponding configuration file from `configs/test`. The full list of available options can be found in [`diffab/tools/runner/design_for_pdb.py`](diffab/tools/runner/design_for_pdb.py).
 
 ## License
 
