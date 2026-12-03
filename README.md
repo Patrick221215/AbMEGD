@@ -98,4 +98,3 @@ To use other design modes, specify the corresponding configuration file from `co
 
 AbMEGD is released under the [Apache License 2.0](./LICENSE).
 
-This repository builds upon and adapts code from [DiffAb](https://github.com/luost26/diffab). Please also refer to the original DiffAb repository and retain the applicable upstream license and copyright notices.
